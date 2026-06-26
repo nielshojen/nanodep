@@ -112,6 +112,16 @@ Configures the PostgreSQL storage backend. The `-storage-dsn` flag should be in 
 
 *Example:* `-storage pgsql -storage-dsn postgres://postgres:toor@localhost:5432/nanodep`
 
+##### mongodb storage backend
+
+* `-storage mongodb`
+
+Configures the MongoDB storage backend. The `-storage-dsn` flag should be a MongoDB connection string in the format supported by the MongoDB Go driver. This backend stores DEP records in a single collection and creates a unique index on the DEP name field so lookups remain efficient.
+
+The optional `-storage-options` flag supports `database=...` to choose a database name and `collection_prefix=...` to prepend a prefix to the default collection name (`dep_names`). This is useful when multiple NanoDEP deployments share the same MongoDB database.
+
+*Example:* `-storage mongodb -storage-dsn mongodb://localhost:27017 -storage-options database=nanodep_prod,collection_prefix=tenant1_`
+
 #### -version
 
 * print version and exit
